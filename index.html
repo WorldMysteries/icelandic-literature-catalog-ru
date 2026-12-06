@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог исландской классической литературы</title>
+  <meta name="description" content="Каталог исландской классической литературы на русском языке: от Эдд и саг до Лакснесса.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">5 разделов · 13 авторов · 22 произведения</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог исландской классической литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Исландии от Эдд и саг до Нобелевской премии XX века, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#is-edda-historiography">Раздел I: Эдды, скальдическая поэзия и древняя историография</a>
+        <a href="#is-sagas">Раздел II: Родовые саги и саги о древних временах</a>
+        <a href="#is-psalms-romanticism">Раздел III: Псалмы, романтизм и народные предания</a>
+        <a href="#is-first-prose">Раздел IV: Первые романы и литература рубежа эпох</a>
+        <a href="#is-twentieth-century">Раздел V: Лакснесс и современная исландская литература</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="is-edda-historiography">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · XII–XIII века</p>
+          <h2 class="section-title">Эдды, скальдическая поэзия и древняя историография</h2>
+          <p class="section-desc">Мифологические и героические песни Севера, учебник поэтики скальдов, королевские саги и первая хроника исландского народа.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-elder-edda">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Автор неизвестен</h3>
+                  <p class="author-role">Собрание древнейших песен о богах и героях · <span class="tabular">XIII век (рукопись)</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Анонимные песни, записанные в исландской рукописи «Королевский кодекс» около 1270 года; многие из них старше записи на столетия.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-edda-starshaya">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-01.01</span>
+                    <a class="work-link" href="./works/edda-starshaya.html">Старшая Эдда</a>
+                    <span class="work-meta">ок. 1270 · Сборник мифологических и героических песен</span>
+                  </div>
+                  <p class="work-summary">Собрание песен о богах и героях германо-скандинавского мира — от «Прорицания вёльвы» о рождении и гибели мироздания до песен о Сигурде и Брюнхильд.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ari">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ари Торгильссон Мудрый</h3>
+                  <p class="author-role">Первый историк Исландии · <span class="tabular">1067–1148</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Священник и учёный, первым записавший историю своей страны на родном языке и заложивший основы исландской историографии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-ari-kniga-ob-islandtsakh">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-01.02</span>
+                    <a class="work-link" href="./works/ari-kniga-ob-islandtsakh.html">Книга об исландцах</a>
+                    <span class="work-meta">ок. 1125 · Историческое сочинение</span>
+                  </div>
+                  <p class="work-summary">Краткая хроника Исландии от заселения острова до начала XII века: основание альтинга, установление законов и принятие христианства около 1000 года.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-snorri">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Снорри Стурлусон</h3>
+                  <p class="author-role">Скальд, законоговоритель и великий хронист Севера · <span class="tabular">1179–1241</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Богатый вождь и политик, один из самых влиятельных людей Исландии, ставший автором главных книг о мифологии и королях древнего Севера.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-snorri-mladshaya-edda">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-01.03</span>
+                    <a class="work-link" href="./works/snorri-mladshaya-edda.html">Младшая Эдда</a>
+                    <span class="work-meta">ок. 1220 · Учебник поэтики и пересказ мифов</span>
+                  </div>
+                  <p class="work-summary">Руководство для скальдов, в котором изложены правила стихосложения, кеннинги и в пересказе — мифы о богах Асгарда, их битвах и гибели.</p>
+                </li>
+                <li class="work-item" id="work-snorri-krug-zemnoy">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-01.04</span>
+                    <a class="work-link" href="./works/snorri-krug-zemnoy.html">Круг Земной</a>
+                    <span class="work-meta">ок. 1230 · Королевские саги</span>
+                  </div>
+                  <p class="work-summary">Собрание саг о норвежских конунгах от мифических Инглингов до конца XII века, с рассказом о христианизации Норвегии и борьбе за власть.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="is-sagas">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XIII–XIV века</p>
+          <h2 class="section-title">Родовые саги и саги о древних временах</h2>
+          <p class="section-desc">Золотой век исландской прозы: лаконичные повествования о кровной мести, чести и законе, о викингах, изгоях и первооткрывателях.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-family-sagas">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Анонимные авторы родовых саг</h3>
+                  <p class="author-role">Создатели классических саг об исландцах · <span class="tabular">XIII–XIV века</span></p>
+                </div>
+                <span class="author-count">5 произв.</span>
+              </header>
+              <p class="author-bio">Безымянные исландские повествователи, соединившие сдержанную манеру, точность подробностей и глубокое понимание человеческих страстей и закона.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-saga-ob-egile">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.01</span>
+                    <a class="work-link" href="./works/saga-ob-egile.html">Сага об Эгиле</a>
+                    <span class="work-meta">ок. 1230 · Родовая сага</span>
+                  </div>
+                  <p class="work-summary">Жизнь викинга, скальда и упрямого бунтаря Эгиля Скаллагримссона — от дерзкой юности и вражды с норвежским королём до одинокой старости.</p>
+                </li>
+                <li class="work-item" id="work-saga-o-lyudyakh-iz-lososevoy-doliny">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.02</span>
+                    <a class="work-link" href="./works/saga-o-lyudyakh-iz-lososevoy-doliny.html">Сага о людях из Лососьей долины</a>
+                    <span class="work-meta">ок. 1245 · Родовая сага</span>
+                  </div>
+                  <p class="work-summary">История любви Гудрун, Кьяртана и Болли: треугольник, разрушающий дружбу двух близких людей и ведущий к трагической мести.</p>
+                </li>
+                <li class="work-item" id="work-saga-o-nyale">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.03</span>
+                    <a class="work-link" href="./works/saga-o-nyale.html">Сага о Ньяле</a>
+                    <span class="work-meta">ок. 1280 · Родовая сага</span>
+                  </div>
+                  <p class="work-summary">Хроника вражды, в которой мудрый законник Ньяль и его друг-воин Гуннар тщетно пытаются остановить месть, закончившуюся сожжением Ньяля вместе с семьёй.</p>
+                </li>
+                <li class="work-item" id="work-saga-o-grettire">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.04</span>
+                    <a class="work-link" href="./works/saga-o-grettire.html">Сага о Греттире</a>
+                    <span class="work-meta">ок. 1320 · Родовая сага</span>
+                  </div>
+                  <p class="work-summary">Судьба сильного, но несчастливого Греттира, победившего призрака Глама и около двадцати лет прожившего вне закона до гибели на острове Дрангей.</p>
+                </li>
+                <li class="work-item" id="work-saga-o-khravnkele">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.05</span>
+                    <a class="work-link" href="./works/saga-o-khravnkele.html">Сага о Хравнкеле, годи Фрейра</a>
+                    <span class="work-meta">ок. 1300 · Родовая сага</span>
+                  </div>
+                  <p class="work-summary">Гордый жрец Фрейра Хравнкель убивает пастуха, нарушившего запрет, теряет власть и усадьбу, но спустя годы возвращает влияние и перестаёт верить в богов.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ancient-sagas">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Автор неизвестен (саги о древних временах)</h3>
+                  <p class="author-role">Создатели саг о легендарном прошлом и открытиях · <span class="tabular">XIII век</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Безымянные авторы, перенёсшие в прозу героические предания о Сигурде и рассказы о плаваниях исландцев за океан.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-saga-o-velsungakh">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.06</span>
+                    <a class="work-link" href="./works/saga-o-velsungakh.html">Сага о Вёльсунгах</a>
+                    <span class="work-meta">ок. 1270 · Сага о древних временах</span>
+                  </div>
+                  <p class="work-summary">Пересказ героических песен о роде Вёльсунгов: Сигурд, убийца дракона Фафнира, проклятое золото Андвари, любовь и гибель Брюнхильд и Гудрун.</p>
+                </li>
+                <li class="work-item" id="work-saga-ob-eyrike-ryzhem">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-02.07</span>
+                    <a class="work-link" href="./works/saga-ob-eyrike-ryzhem.html">Сага об Эйрике Рыжем</a>
+                    <span class="work-meta">XIII век · Сага об открытиях</span>
+                  </div>
+                  <p class="work-summary">Рассказ об Эйрике Рыжем, основателе поселения в Гренландии, его сыне Лейве Эйриксоне и плаваниях исландцев в Винланд — к берегам Северной Америки.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="is-psalms-romanticism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · XVII–XIX века</p>
+          <h2 class="section-title">Псалмы, романтизм и народные предания</h2>
+          <p class="section-desc">Духовная поэзия, ставшая национальной классикой, романтическая лирика эпохи борьбы за самостоятельность и первое собрание исландского фольклора.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-hallgrimur">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хатлгримюр Пьетюрссон</h3>
+                  <p class="author-role">Величайший исландский автор духовной поэзии · <span class="tabular">1614–1674</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Пастор и поэт, чьи псалмы на протяжении веков звучали в каждом исландском доме.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hallgrimur-strastnye-psalmy">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-03.01</span>
+                    <a class="work-link" href="./works/hallgrimur-strastnye-psalmy.html">Страстные псалмы</a>
+                    <span class="work-meta">1666 · Цикл псалмов</span>
+                  </div>
+                  <p class="work-summary">Пятьдесят псалмов о страданиях Христа, ставших национальной духовной классикой и традиционно читаемых в Великий пост.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-jonas">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Йоунас Хатлгримссон</h3>
+                  <p class="author-role">Поэт-романтик и пробудитель национального чувства · <span class="tabular">1807–1845</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт и естествоиспытатель, один из основателей журнала «Фьёльнир», показавший, что исландский язык способен на утончённую романтическую лирику.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-jonas-stikhotvoreniya">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-03.02</span>
+                    <a class="work-link" href="./works/jonas-stikhotvoreniya.html">Стихотворения</a>
+                    <span class="work-meta">1847 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Небольшая посмертная книга лирики, в которой родной пейзаж, тоска по родине и красота языка стали образцом национальной поэзии.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-jon-arnason">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Йоун Аурнасон</h3>
+                  <p class="author-role">Собиратель исландского фольклора · <span class="tabular">1819–1888</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Библиотекарь и фольклорист, записавший и систематизировавший народные предания по всей стране.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-jon-arnason-narodnye-skazaniya">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-03.03</span>
+                    <a class="work-link" href="./works/jon-arnason-narodnye-skazaniya.html">Исландские народные сказания и сказки</a>
+                    <span class="work-meta">1862–1864 · Собрание фольклора</span>
+                  </div>
+                  <p class="work-summary">Первое большое собрание исландских преданий: легенды об эльфах и троллях, привидениях, чародеях и волшебные сказки.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="is-first-prose">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1850–1929 годы</p>
+          <h2 class="section-title">Первые романы и литература рубежа эпох</h2>
+          <p class="section-desc">Рождение исландской романной прозы, дерзкий эссеизм и суровые драмы деревенской жизни на пути к современной литературе.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-thoroddsen">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Йоун Тородсен</h3>
+                  <p class="author-role">Автор первого исландского романа · <span class="tabular">1818–1868</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт и писатель, заложивший основы исландской романной традиции мягким юмором и вниманием к сельской жизни.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thoroddsen-yunosha-i-devushka">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-04.01</span>
+                    <a class="work-link" href="./works/thoroddsen-yunosha-i-devushka.html">Юноша и девушка</a>
+                    <span class="work-meta">1850 · Роман</span>
+                  </div>
+                  <p class="work-summary">Первый исландский роман — история любви юных Индриди и Сигридур, у которых на пути стоят людские пересуды, обычаи и сословные преграды.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-thorbergur">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тоурбергюр Тордарсон</h3>
+                  <p class="author-role">Сатирик и новатор исландской прозы · <span class="tabular">1888–1974</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель-бунтарь, соединивший автобиографию, эссе и язвительную сатиру и открывший исландской прозе новые интонации.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thorbergur-pismo-laure">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-04.02</span>
+                    <a class="work-link" href="./works/thorbergur-pismo-laure.html">Письмо Лауре</a>
+                    <span class="work-meta">1924 · Эссеистическая проза</span>
+                  </div>
+                  <p class="work-summary">Дерзкая книга-письмо, в которой автобиография перемешана с сатирой на общество и сплетни; сочинение стало одной из вех исландского модернизма.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-gunnar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Гуннар Гуннарссон</h3>
+                  <p class="author-role">Мастер психологического романа о северном крае · <span class="tabular">1889–1975</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Исландский писатель, большую часть жизни писавший по-датски и принесший исландской теме европейскую известность.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-gunnarsson-chernye-ptitsy">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-04.03</span>
+                    <a class="work-link" href="./works/gunnarsson-chernye-ptitsy.html">Чёрные птицы</a>
+                    <span class="work-meta">1929 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о преступлении и расплате в глухой усадьбе начала XIX века, написанный по мотивам реального дела и ставший вершиной психологической прозы автора.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="is-twentieth-century">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1931–1948 годы</p>
+          <h2 class="section-title">Лакснесс и современная исландская литература</h2>
+          <p class="section-desc">Эпопеи о судьбе исландского народа и поэзия существования: Нобелевский лауреат Хальдоур Лакснесс и модернистская лирика Стейдна Стейнарра.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-laxness">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хальдоур Кильян Лакснесс</h3>
+                  <p class="author-role">Лауреат Нобелевской премии по литературе 1955 года · <span class="tabular">1902–1998</span></p>
+                </div>
+                <span class="author-count">4 произв.</span>
+              </header>
+              <p class="author-bio">Главный исландский романист XX века, соединивший традицию саг с остротой социальной и философской мысли.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-laxness-salka-valka">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-05.01</span>
+                    <a class="work-link" href="./works/laxness-salka-valka.html">Салка Валка</a>
+                    <span class="work-meta">1931–1932 · Роман</span>
+                  </div>
+                  <p class="work-summary">История девочки из бедной семьи в рыбацком посёлке, превратившейся в сильную женщину и борца за достоинство людей труда.</p>
+                </li>
+                <li class="work-item" id="work-laxness-samostoyatelnye-lyudi">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-05.02</span>
+                    <a class="work-link" href="./works/laxness-samostoyatelnye-lyudi.html">Самостоятельные люди</a>
+                    <span class="work-meta">1934–1935 · Роман</span>
+                  </div>
+                  <p class="work-summary">Упрямый хуторянин Бьяртур, всю жизнь борющийся за независимость на бедной земле, платит за неё потерей семьи.</p>
+                </li>
+                <li class="work-item" id="work-laxness-svet-mira">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-05.03</span>
+                    <a class="work-link" href="./works/laxness-svet-mira.html">Свет мира</a>
+                    <span class="work-meta">1937–1940 · Роман</span>
+                  </div>
+                  <p class="work-summary">История бедного поэта-мечтателя Оулавюра Каурасона Льоусвикинга, ищущего красоту и признание в жестоком мире.</p>
+                </li>
+                <li class="work-item" id="work-laxness-kolokol-islandii">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-05.04</span>
+                    <a class="work-link" href="./works/laxness-kolokol-islandii.html">Колокол Исландии</a>
+                    <span class="work-meta">1943–1946 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Исландия под датской властью в XVII–XVIII веках: судьба крестьянина Йоуна Хреггвидссона, учёного Арнаса Арнеуса и красавицы Снайфрид Исландсоль.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-steinn">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Стейдн Стейнарр</h3>
+                  <p class="author-role">Поэт исландского модернизма · <span class="tabular">1908–1958</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из первых исландских поэтов-модернистов, освободивший стих от традиционной формы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-steinn-vremya-i-voda">
+                  <div class="work-row">
+                    <span class="work-code">ИСЛ-05.05</span>
+                    <a class="work-link" href="./works/steinn-vremya-i-voda.html">Время и вода</a>
+                    <span class="work-meta">1948 · Поэтический цикл</span>
+                  </div>
+                  <p class="work-summary">Цикл философской лирики о времени, одиночестве и человеческом существовании — вершина исландского поэтического модернизма.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание исландской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
